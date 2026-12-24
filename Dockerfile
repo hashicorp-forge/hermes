@@ -1,4 +1,4 @@
-FROM alpine:3.21.5
+FROM alpine:3.21.5@sha256:5405e8f36ce1878720f71217d664aa3dea32e5e5df11acbf07fc78ef5661465b
 
 # Update the package repository and install dependencies
 RUN apk --no-cache update && \

@@ -14,10 +14,10 @@ jobs:
       contents: "read"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup with node and yarn
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "18"
 
@@ -29,15 +29,15 @@ jobs:
           yarn --version
 
       - name: Set up Go
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
           go-version: "^1.24"
 
       - name: Build web
-        run: cd web && yarn install && yarn build
+        run: cd web && yarn install --immutable && yarn build
 
       - name: Build plugin
-        run: cd hermes-plugin && npm install && npm run build
+        run: cd hermes-plugin && npm ci && npm run build
 
       - name: Build Go binary
         run: make bin/linux
